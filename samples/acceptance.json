@@ -1,0 +1,64 @@
+{
+  "sha256": "cb3d712ea71270b6f98e54f101b1a74c2556bf65e961d473821a978bb896f4cb",
+  "packets": 234,
+  "counts": {
+    "IPv4": 156,
+    "TCP": 226,
+    "HTTP": 60,
+    "UDP": 4,
+    "ICMP": 2,
+    "IPv6": 78,
+    "ICMPv6": 2
+  },
+  "wire_bytes": 21284,
+  "tcp_streams": 6,
+  "http_requests": 30,
+  "marker": "0e89b267",
+  "capture_filter": "((src host 127.0.0.1 and dst host 127.0.0.1) or (src host ::1 and dst host ::1)) and (((tcp port 65329) or (udp port 54660)) or ((tcp port 65331) or (udp port 50910)) or tcp port 65332 or (icmp and icmp[36:4] = 0x0e89b267) or (icmp6 and ip6[76:4] = 0x0e89b267))",
+  "flows": [
+    {
+      "label": "A",
+      "pid": 4196,
+      "address": "127.0.0.1",
+      "client_port": 65339,
+      "server_port": 65332,
+      "path": "/lab1a/process-A/1",
+      "stream": 3,
+      "packets": 62,
+      "client_confirmed_packets": 48
+    },
+    {
+      "label": "A",
+      "pid": 4196,
+      "address": "::1",
+      "client_port": 65340,
+      "server_port": 65332,
+      "path": "/lab1a/process-A/2",
+      "stream": 4,
+      "packets": 62,
+      "client_confirmed_packets": 48
+    },
+    {
+      "label": "B",
+      "pid": 4199,
+      "address": "127.0.0.1",
+      "client_port": 65341,
+      "server_port": 65332,
+      "path": "/lab1a/process-B/1",
+      "stream": 5,
+      "packets": 62,
+      "client_confirmed_packets": 48
+    }
+  ],
+  "server_pid": 4180,
+  "short": {
+    "pid": 4180,
+    "address": "127.0.0.1",
+    "client_port": 65342,
+    "server_port": 65332,
+    "path": "/lab1a/process-short",
+    "duration_ms": 0.29,
+    "packets": 14,
+    "confirmed": 0
+  }
+}

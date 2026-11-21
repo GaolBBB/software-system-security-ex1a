@@ -57,7 +57,7 @@ def check_exchanges(address, http_port, udp_receiver, marker, ping):
             raise RuntimeError(f"UDP response mismatch on {address}")
     print(f"PASS UDP {address} port={udp_receiver.getsockname()[1]} echo={data.decode()}")
 
-    subprocess.run([ping, "-c", "1", address], stdout=subprocess.DEVNULL,
+    subprocess.run([ping, "-c", "1", "-s", "56", "-p", marker, address], stdout=subprocess.DEVNULL,
                    check=True, timeout=5)
     print(f"PASS {'ICMPv6' if ':' in address else 'ICMP'} echo {address}")
 
@@ -82,7 +82,7 @@ def main():
             resources.callback(worker.join)
             resources.callback(server.shutdown)
             fixtures.append((address, server.server_port, udp, marker, ping))
-            print(f"READY {address} HTTP={server.server_port} UDP={udp.getsockname()[1]}",
+            print(f"READY {address} HTTP={server.server_port} UDP={udp.getsockname()[1]} MARK={marker}",
                   flush=True)
         if args.wait:
             input("Start capture on lo0, then press Enter.\n")
