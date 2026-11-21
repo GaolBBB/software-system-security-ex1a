@@ -1,0 +1,47 @@
+Wireshark 4.6.10 · macOS Qt 图形界面验收
+样本：loopback.pcap
+SHA-256：cb3d712ea71270b6f98e54f101b1a74c2556bf65e961d473821a978bb896f4cb
+菜单：Tools → Lab 1A → HTTP requests by TCP stream
+测试通过已注册的菜单回调生成真实 TextWindow，并读取窗口文本。逐项核对了 TCP 流编号、帧号、客户端、服务端、方法及请求目标。
+
+TCP stream 0  ·  1 request(s)
+  #5  127.0.0.1:65334 → 127.0.0.1:65329   GET /lab1a/0e89b267
+
+TCP stream 1  ·  1 request(s)
+  #22  [::1]:65335 → [::1]:65331   GET /lab1a/0e89b267
+
+TCP stream 2  ·  9 request(s)
+  #39  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+  #79  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+  #97  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+  #115  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+  #133  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+  #151  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+  #169  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+  #187  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+  #205  127.0.0.1:65339 → 127.0.0.1:65332   GET /lab1a/process-A/1
+
+TCP stream 3  ·  9 request(s)
+  #49  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+  #85  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+  #103  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+  #121  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+  #139  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+  #157  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+  #175  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+  #193  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+  #211  [::1]:65340 → [::1]:65332   GET /lab1a/process-A/2
+
+TCP stream 4  ·  9 request(s)
+  #59  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+  #91  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+  #109  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+  #127  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+  #145  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+  #163  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+  #181  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+  #199  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+  #217  127.0.0.1:65341 → 127.0.0.1:65332   GET /lab1a/process-B/1
+
+TCP stream 5  ·  1 request(s)
+  #69  127.0.0.1:65342 → 127.0.0.1:65332   GET /lab1a/process-short
