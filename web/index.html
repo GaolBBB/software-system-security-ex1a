@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>网迹 · 网络嗅探器</title><link rel="stylesheet" href="/style.css"><script defer src="/filters.js"></script><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><i aria-hidden="true">∿</i><strong>网迹</strong><span>网络嗅探器</span></div>
+<div class="fileops"><button id="sample">打开实验样本</button><button id="import">导入 PCAP</button><button id="export">导出 PCAP</button><input type="file" id="file" accept=".pcap,.cap" hidden></div></header>
+<main><section class="toolbar">
+<label>网络接口<select id="device" aria-label="网络接口"></select></label>
+<label class="bpf">捕获过滤器 <small>BPF</small><input id="bpf" placeholder="所有本机流量，可输入 tcp 或 udp 等条件"></label>
+<button class="primary" id="start">▶ 开始采集</button><button id="stop" disabled>■ 停止</button></section>
+<section class="statusbar"><div><i id="light"></i><strong id="status">就绪</strong><span class="sep">/</span><span id="source">尚未采集</span></div><div><span id="total">0</span> 个包<span class="sep">·</span><span id="bytes">0 B</span></div></section>
+<div id="notice" role="status" hidden></div>
+<section class="workarea"><nav aria-label="分析视图"><button data-tab="packets" class="active">数据包</button><button data-tab="streams">TCP 会话</button><button data-tab="processes">进程追踪</button></nav>
+<div id="packetView"><section class="filterbar"><label for="expr">显示过滤器</label><input id="expr" spellcheck="false" placeholder="例如 HTTP or (IPv6 and UDP)"><button id="clear">清除</button></section>
+<div class="chips" id="chips"></div>
+<div class="panes"><article class="packetpane"><div class="panehead"><h2>数据包列表</h2><span id="shown"></span></div><div class="scroller"><table><thead><tr><th>序号</th><th>相对时间 / s</th><th>源 → 目的</th><th>协议</th><th>长度</th><th>摘要</th></tr></thead><tbody id="packets"></tbody></table><p id="empty" class="empty"></p></div></article>
+<aside><div class="panehead"><h2>包详情</h2><span id="detailId"></span></div><div class="detailbody" id="detail">选择一个数据包查看分层字段和原始字节。</div></aside></div></div>
+<section id="groupView" hidden><div class="panehead"><h2 id="groupTitle"></h2><span id="groupCount"></span></div><div class="groupscroll"><table><thead id="groupHead"></thead><tbody id="groups"></tbody></table><p id="groupEmpty" class="empty"></p></div></section>
+</section>
+</main></body></html>

@@ -103,7 +103,12 @@ class OwnerTracker:
             self._worker.join()
 
     def _poll(self):
-        tool = shutil.which("lsof") or "/usr/sbin/lsof"
+        tool = shutil.which("lsof")
+        if not tool and os.path.isfile("/usr/sbin/lsof"):
+            tool = "/usr/sbin/lsof"
+        if not tool or not hasattr(os, "getuid"):
+            self.last_error = "当前系统没有可用的同用户 lsof 进程采样接口。"
+            return
         args = [tool, "-nP", "+c", "0", "-a", "-u", str(os.getuid()),
                 "-iTCP", "-sTCP:ESTABLISHED", "-Fpcfdin"]
         while not self._stop.is_set():
