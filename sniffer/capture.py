@@ -1,4 +1,4 @@
-"""Passive live acquisition via libpcap/Npcap and classic PCAP file I/O."""
+"""Passive live acquisition via macOS libpcap and classic PCAP file I/O."""
 
 import ctypes as C
 import ctypes.util
@@ -55,12 +55,9 @@ def message(raw):
 
 @lru_cache(maxsize=1)
 def _library():
-    if os.name == "nt":
-        library_name = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "Npcap" / "wpcap.dll"
-    else:
-        library_name = ctypes.util.find_library("pcap")
+    library_name = ctypes.util.find_library("pcap")
     if not library_name:
-        raise CaptureError("找不到系统 libpcap。Windows 请安装 Npcap；离线 PCAP 可直接读取。")
+        raise CaptureError("找不到系统 libpcap；离线 PCAP 仍可直接读取。")
     try:
         lib = C.CDLL(str(library_name))
     except OSError as exc:
@@ -206,7 +203,7 @@ def write_pcap(path, packets):
             snaplen = SNAPLEN
             output.write(bytes(24))
             for packet in packets:
-                # On macOS, Linux and Windows DLT_RAW 12 maps to LINKTYPE_RAW 101 on disk.
+                # DLT_RAW 12 maps to LINKTYPE_RAW 101 in classic PCAP files.
                 kind = packet["dltype"]
                 kind = 101 if kind == 12 else kind
                 if dlt is not None and kind != dlt:
